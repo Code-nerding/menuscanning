@@ -1,4 +1,4 @@
-import 'dish.dart';
+import 'dish_model.dart';
 
 class Category {
   final String id;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class GenAppbar extends StatefulWidget {
   const GenAppbar({super.key});
 

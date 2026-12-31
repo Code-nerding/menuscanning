@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:menuscan/screens/home.dart';
+import 'screens/old_onboard_screen.dart';
+//import 'package:menuscan/screens/home.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomePage(),
+      home: OnboardingScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

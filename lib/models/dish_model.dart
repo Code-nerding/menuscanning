@@ -1,4 +1,4 @@
-import 'dietart.dart';
+import 'dietart_model.dart';
 
 class Dish {
   final String id;

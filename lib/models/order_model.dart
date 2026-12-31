@@ -1,8 +1,8 @@
 import '../enum/orderstat.dart';
 import '../enum/paymeth.dart';
 import '../enum/paystat.dart';
-import 'orderitem.dart';
-import 'restaurant.dart';
+import 'orderitem_model.dart';
+import 'restaurant_model.dart';
 
 class Order {
   final String id;

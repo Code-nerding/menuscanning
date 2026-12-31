@@ -1,4 +1,4 @@
-import 'userpreference.dart';
+import 'use_rpreference_model.dart';
 
 class User {
   final String id;

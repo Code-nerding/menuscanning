@@ -1,5 +1,5 @@
-import 'dish.dart';
-import 'orderitemcustom.dart';
+import 'dish_model.dart';
+import 'orderitem_custom_model.dart';
 
 class OrderItem {
   final String id;

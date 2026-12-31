@@ -1,4 +1,4 @@
-import 'cat.dart';
+import 'category_model.dart';
 
 class Menu {
   final String id;

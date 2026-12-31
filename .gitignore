@@ -53,3 +53,4 @@ app.*.map.json
 
 #sensitive lib files
 lib/models/modelusage.dart
+lib/models/modelusage_model.dart

@@ -1,5 +1,5 @@
-import 'dish.dart';
-import 'user.dart';
+import 'dish_model.dart';
+import 'user_model.dart';
 
 class Review {
   final String id;
