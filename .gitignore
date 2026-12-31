@@ -54,3 +54,13 @@ app.*.map.json
 #sensitive lib files
 lib/models/modelusage.dart
 lib/models/modelusage_model.dart
+
+# Generated from the ARB files by `flutter pub get`
+/lib/l10n/*.dart
+
+# Local configuration and signing
+/env.json
+/android/key.properties
+*.jks
+*.keystore
+.qodo/

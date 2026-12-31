@@ -1,0 +1,229 @@
+{
+  "@@locale": "en",
+  "appTitle": "MenuScan",
+  "scanTitle": "Scan the code on your table",
+  "scanSubtitle": "See the menu, order and follow your food from your seat.",
+  "scanAction": "Scan code",
+  "enterCode": "Enter link or code",
+  "openMenu": "Open menu",
+  "notOurCode": "That is not a MenuScan code. Try the one on your table.",
+  "cameraUnavailable": "The camera is not available. Allow access in your settings, or enter the code instead.",
+  "recentRestaurants": "Recent restaurants",
+  "tryDemo": "Open the sample restaurant",
+  "demoBanner": "Demo with sample data. Nothing is saved.",
+  "home": "Home",
+  "orders": "Orders",
+  "account": "Account",
+  "tableLabel": "Table {label}",
+  "@tableLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDishes": "Search dishes",
+  "filters": "Filters",
+  "dietsTitle": "Show only",
+  "avoidTitle": "Leave out dishes containing",
+  "allergenNote": "Always tell staff about a serious allergy.",
+  "clearFilters": "Clear filters",
+  "showDishes": "Show dishes",
+  "noMatches": "No dishes match. Clear a filter to see more.",
+  "emptyMenu": "This menu has no dishes yet.",
+  "offlineMenu": "You are offline. This is the last menu saved on your device.",
+  "browseOnly": "Scan the code on your table to order.",
+  "ordersPaused": "Orders are paused. Please ask the staff.",
+  "soldOut": "Sold out",
+  "popular": "Popular",
+  "calories": "{count} kcal",
+  "@calories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contains": "Contains {list}",
+  "@contains": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadPdf": "Download PDF menu",
+  "chooseOne": "Choose one",
+  "chooseUpTo": "Choose up to {count}",
+  "@chooseUpTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseBetween": "Choose {min} to {max}",
+  "@chooseBetween": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "noteForKitchen": "Note for the kitchen",
+  "addToOrder": "Add for {price}",
+  "@addToOrder": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToOrder": "Added to your order",
+  "viewOrder": "View order",
+  "yourOrder": "Your order",
+  "emptyCart": "Nothing here yet. Add a dish from the menu.",
+  "tip": "Tip",
+  "noTip": "None",
+  "usePoints": "Use {points} points",
+  "@usePoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "usePointsHint": "Takes {amount} off this order",
+  "@usePointsHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payWith": "Pay the staff with",
+  "cash": "Cash",
+  "card": "Card",
+  "momo": "Mobile money",
+  "subtotal": "Subtotal",
+  "pointsDiscount": "Points",
+  "tax": "Tax",
+  "taxIncluded": "Tax included",
+  "total": "Total",
+  "placeOrder": "Place order",
+  "orderNumber": "Order {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "statusPending": "Sent to the restaurant",
+  "statusConfirmed": "Accepted",
+  "statusPreparing": "Being prepared",
+  "statusReady": "Ready",
+  "statusServed": "Served",
+  "statusCancelled": "Cancelled",
+  "statusRefunded": "Refunded",
+  "paid": "Paid",
+  "notPaid": "Not paid yet",
+  "cancelOrder": "Cancel order",
+  "cancelOrderQuestion": "Cancel this order?",
+  "keepOrder": "Keep order",
+  "noOrders": "No orders yet. Scan a table code to place your first one.",
+  "rateDish": "Rate {dish}",
+  "@rateDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "reviews": "Reviews",
+  "noReviews": "No reviews yet.",
+  "comment": "Comment",
+  "sendReview": "Send review",
+  "reviewSent": "Review sent",
+  "starsCount": "{count} out of 5",
+  "@starsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restaurantReply": "Reply from the restaurant",
+  "notifications": "Notifications",
+  "noNotifications": "No notifications yet.",
+  "points": "Points",
+  "pointsCount": "{count} points",
+  "@pointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "signOut": "Sign out",
+  "signInReason": "Sign in to keep your orders and points on every device.",
+  "haveAccount": "I already have an account",
+  "needAccount": "I need an account",
+  "name": "Name",
+  "email": "Email",
+  "password": "Password",
+  "passwordHint": "At least 8 characters",
+  "forgotPassword": "Forgot password",
+  "resetSent": "If that address has an account, a reset link is on its way.",
+  "confirmEmail": "Open the link we emailed you to finish.",
+  "newPassword": "New password",
+  "save": "Save",
+  "saved": "Saved",
+  "preferences": "Food preferences",
+  "preferencesHint": "Used as filters whenever you open a menu.",
+  "marketing": "Offers from restaurants I have ordered from",
+  "language": "Language",
+  "runRestaurant": "Manage a restaurant",
+  "deleteAccount": "Delete account",
+  "deleteAccountQuestion": "Delete your account? Your points and profile are erased for good.",
+  "cancel": "Cancel",
+  "retry": "Try again",
+  "requiredField": "Fill this in",
+  "invalidEmail": "Enter a valid email address",
+  "errorNetwork": "No connection. Check your internet and try again.",
+  "errorUnknown": "Something went wrong. Try again.",
+  "errorNotFound": "This page does not exist or is no longer public.",
+  "errorTable": "This table code no longer works. Ask staff for a new one.",
+  "errorDishUnavailable": "A dish in your order just sold out. Remove it and try again.",
+  "errorOptions": "The options for a dish have changed. Add it again.",
+  "errorPoints": "You do not have that many points.",
+  "errorTooManyOrders": "You have several orders waiting. Let the restaurant accept them first.",
+  "errorTooLate": "The order has already moved on. Ask the staff for help.",
+  "errorReviewed": "You have already reviewed this dish.",
+  "errorReview": "You can review a dish once it has been served.",
+  "errorCredentials": "Wrong email or password.",
+  "errorEmailTaken": "That email already has an account. Sign in instead.",
+  "errorWeakPassword": "Choose a longer or less common password.",
+  "errorEmailUnconfirmed": "Confirm your email first. Check your inbox.",
+  "dietName": "{value, select, vegetarian{Vegetarian} vegan{Vegan} glutenFree{Gluten free} dairyFree{Dairy free} nutFree{Nut free} keto{Keto} kosher{Kosher} lowCarb{Low carb} spicy{Spicy} halal{Halal} organic{Organic} other{}}",
+  "@dietName": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "allergenName": "{value, select, nuts{nuts} dairy{dairy} gluten{gluten} soy{soy} seafood{seafood} eggs{eggs} wheat{wheat} sesame{sesame} shellfish{shellfish} mustard{mustard} sulfites{sulfites} lupin{lupin} fish{fish} other{}}",
+  "@allergenName": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}
