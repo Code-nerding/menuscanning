@@ -100,3 +100,14 @@ select test.eq('attribution survives account deletion', (select actor_label from
   where order_id = :'o3' and payment_status = 'completed'), 'staff@example.test (staff)');
 select test.eq('a team member ordering as a diner is not named', (select actor_label from public.order_events
   where order_id = :'o4' and status = 'pending' and payment_status = 'pending'), '');
+
+-- Withdrawing one's own unpaid order is private; refunding oneself is not.
+select test.order(test.item('["s"]')) as o5 \gset
+select public.set_order_status(:'o5', 'cancelled');
+select test.eq('own unpaid withdrawal is not named', (select actor_label from public.order_events
+  where order_id = :'o5' and status = 'cancelled'), '');
+select test.order(test.item('["s"]')) as o6 \gset
+select public.record_payment(:'o6', 'cash');
+select public.set_order_status(:'o6', 'cancelled');
+select test.eq('own paid cancellation is named', (select actor_label from public.order_events
+  where order_id = :'o6' and status = 'cancelled'), 'manager@example.test (manager)');

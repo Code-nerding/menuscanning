@@ -406,9 +406,11 @@ create function app_private.log_order_event() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   -- Team members are diners too: placing or withdrawing their own order is
-  -- personal and must not leave their name behind.
+  -- personal and must not leave their name behind. Once money has changed
+  -- hands, cancelling is a refund and is always attributed.
   v_as_diner boolean := tg_op = 'INSERT'
-    or (new.user_id = auth.uid() and old.status = 'pending' and new.status = 'cancelled');
+    or (new.user_id = auth.uid() and old.status = 'pending' and new.status = 'cancelled'
+        and old.payment_status = 'pending');
 begin
   if tg_op = 'INSERT' or (new.status, new.payment_status) is distinct from (old.status, old.payment_status) then
     insert into public.order_events
