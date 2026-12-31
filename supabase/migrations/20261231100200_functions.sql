@@ -402,6 +402,19 @@ returns boolean language sql immutable set search_path = '' as $$
     else false end;
 $$;
 
+create function app_private.log_order_event() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' or (new.status, new.payment_status) is distinct from (old.status, old.payment_status) then
+    insert into public.order_events
+      (order_id, restaurant_id, actor_id, status, payment_status, payment_method)
+    values (new.id, new.restaurant_id, auth.uid(), new.status, new.payment_status, new.payment_method);
+  end if;
+  return null;
+end $$;
+create trigger log_order_event after insert or update on public.orders
+  for each row execute function app_private.log_order_event();
+
 -- Credits points once an order is both served and paid for. Team members are
 -- excluded: they could otherwise serve and settle their own orders for points.
 create function app_private.award_points(p_order uuid) returns void

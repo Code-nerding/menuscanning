@@ -197,6 +197,24 @@ create table public.order_items (
 create index order_items_order_idx on public.order_items (order_id, restaurant_id);
 create index order_items_dish_idx on public.order_items (dish_id);
 
+-- Who moved or settled each order. Written only by trigger; lets managers
+-- reconcile payments, refunds and points against the person who recorded them.
+create table public.order_events (
+  id             bigint generated always as identity primary key,
+  order_id       uuid not null,
+  restaurant_id  uuid not null,
+  actor_id       uuid references auth.users (id) on delete set null,
+  status         public.order_status not null,
+  payment_status public.payment_status not null,
+  payment_method public.payment_method not null,
+  created_at     timestamptz not null default now(),
+  foreign key (order_id, restaurant_id)
+    references public.orders (id, restaurant_id) on delete cascade
+);
+create index order_events_order_idx on public.order_events (order_id, restaurant_id);
+create index order_events_restaurant_idx on public.order_events (restaurant_id, created_at desc);
+create index order_events_actor_idx on public.order_events (actor_id);
+
 create table public.loyalty_transactions (
   id            uuid primary key default gen_random_uuid(),
   restaurant_id uuid not null references public.restaurants (id) on delete cascade,

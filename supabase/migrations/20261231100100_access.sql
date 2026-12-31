@@ -48,6 +48,7 @@ alter table public.categories           enable row level security;
 alter table public.dishes               enable row level security;
 alter table public.orders               enable row level security;
 alter table public.order_items          enable row level security;
+alter table public.order_events         enable row level security;
 alter table public.loyalty_transactions enable row level security;
 alter table public.reviews              enable row level security;
 alter table public.notifications        enable row level security;
@@ -156,7 +157,10 @@ create policy "managers delete dishes" on public.dishes for delete to authentica
   using (restaurant_id in (select app_private.my_restaurant_ids('manager')));
 
 -- Orders are written only by the functions in the next migration.
-grant select on public.orders, public.order_items, public.loyalty_transactions to authenticated;
+grant select on public.orders, public.order_items, public.order_events,
+  public.loyalty_transactions to authenticated;
+create policy "managers read the audit trail" on public.order_events for select to authenticated
+  using (restaurant_id in (select app_private.my_restaurant_ids('manager')));
 create policy "diners and staff read orders" on public.orders for select to authenticated
   using (user_id = (select auth.uid())
          or restaurant_id in (select app_private.my_restaurant_ids('staff')));

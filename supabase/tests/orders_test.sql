@@ -84,3 +84,10 @@ select public.record_payment(:'o4', 'cash');
 select public.set_order_status(:'o4', s::public.order_status) from unnest(array['confirmed', 'preparing', 'ready', 'served']) s;
 select test.eq('team earns no points at its own restaurant', test.points(), 0);
 select test.fails('team cannot review its own dishes', format('select public.submit_review(%L, %L, 5, '''')', :'o4', test.id('dish_a')), 'review_not_allowed');
+
+-- Every change is attributable, and only managers can see by whom.
+select test.eq('staff cannot read the audit trail', (select count(*) from public.order_events)::int, 0);
+select test.fails('the audit trail is append-only', 'delete from public.order_events', 'permission denied');
+select test.login(test.id('manager'));
+select test.eq('audit names who took payment', (select actor_id from public.order_events
+  where order_id = :'o3' and payment_status = 'completed'), test.id('staff'));
