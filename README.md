@@ -1,112 +1,66 @@
-# Restaurant QR Code Menu App
+# MenuScan
 
-A **modern, interactive mobile app** that lets users scan a QR code to instantly access dynamic restaurant menus, place orders, customize dishes, and engage with loyalty programs — all designed with Flutter for a smooth cross-platform (iOS & Android) experience.
+Scan-to-order menus for restaurants, bars and cafés. Diners scan the code on
+their table, order from their phone and watch the order progress. Restaurants run
+menus, tables, orders and teams from one console. Many businesses share one
+installation, each seeing only its own data.
 
----
+Built with Flutter and Supabase.
 
-## Features
+## Try it
 
-- **Fast QR code scanning** to access real-time restaurant menus.
-- **Visually rich menus** with high-quality images, videos, and detailed dish info.
-- **Interactive filtering** by dietary preferences (vegan, gluten-free, allergens).
-- **In-app ordering** with customizations and secure payment integration.
-- **Loyalty and rewards** programs to boost customer engagement.
-- **Multi-language and currency** support.
-- **Offline menu access** with downloadable PDF menus.
-- **Customer reviews and feedback** with real-time restaurant responses.
-- Push notifications for offers, new dishes, and events.
-
----
-
-## Technologies & Packages
-
-### Main Framework
-
-- [Flutter](https://flutter.dev/) – Cross-platform mobile app development.
-
-### Essential Flutter Packages
-
-- **qr_code_scanner** – Native QR code scanning with camera integration.
-- **provider** – State management for app-wide reactive UI.
-- **http / dio** – For REST API communication with backend services.
-- **flutter_localizations** – Localization for multi-language support.
-- **flutter_secure_storage** – Secure storage for sensitive data (e.g., payment tokens).
-- **firebase_messaging** – Push notifications via Firebase Cloud Messaging.
-- **cached_network_image** – Efficient image loading and caching.
-- **video_player** – Display dish videos within menus.
-- **url_launcher** – Open external URLs, e.g., for payment gateways.
-- **pdf** – Generate or display downloadable PDF menus.
-- **intl** – Internationalization, including date/time and currency formatting.
-- **fluttertoast** – Friendly user notifications and messages.
-- **shared_preferences** – Persist small user preferences locally.
-
----
-
-## Suggested Project Structure
-
-```bash
-     /lib
-     /src
-     /core # Core utilities, constants, and theme data
-     /models # Data models (Dish, Menu, User, Order,   Review)
-     /services # API clients, QR code handling, payment,    notifications
-     /providers # State management classes (Provider or     Riverpod)
-     /screens # App screens (ScanScreen, MenuScreen,   OrderScreen, ProfileScreen)
-     /widgets # Reusable UI components (DishCard,      FilterChips, ReviewsList)
-     /localization # Localization files and support
-     /utils # Helper functions (formatting, validators)
-     main.dart # App entry point
-     /assets
-     /images # Menu photos, icons, logos
-     /videos # Dish videos
-     /locales # Translation JSON or ARB files
-```
-
----
-
-## Getting Started
-
-1. **Clone the repository**
+No backend or account needed:
 
 ```bash
 git clone https://github.com/Code-nerding/menuscanning.git
-cd menuscannig
+cd menuscanning
+flutter pub get
+flutter run -d chrome
 ```
 
-2. **Install dependencies**
+This starts a demo with a sample restaurant. Order something, then open
+**Account → Manage a restaurant** to accept and serve it.
 
-```bash
-     flutter pub get
-````
+## What it does
 
-3. **Set up backend API endpoints and Firebase**
+**Diners**
+- Scan with any phone camera, or in the app; no account needed to order
+- Search and filter by diet and allergens
+- Choose sizes, sides and extras, tip, and spend loyalty points
+- Follow the order live, then review the dishes
+- Read recent menus offline, or save one as PDF
+- English, French and Kinyarwanda
 
-- Configure `.env` or equivalent for API URLs.
-- Setup Firebase project for push notifications.
+**Restaurant teams**
+- Live order board with kitchen tickets
+- Menu editor with photos, video, choices and translations
+- Printable table codes that can be replaced if they leak
+- Sales insights, best sellers and promotions to diners who opted in
+- Owner, manager and staff roles, with an audit trail of payments
 
-4. **Run the app**
+**The platform**
+- Many businesses, each with several restaurants, currencies and tax rules
+- Tenant isolation, pricing and plan limits enforced by the database
+- Free, Growth and Scale plans
 
-```bash
-     flutter run
+## Not included yet
+
+Diners pay staff directly: **there is no online payment, subscription billing or
+push notification** so far. The [roadmap](docs/roadmap.md) says what each needs.
+
+## Documentation
+
+Start with [docs](docs/README.md): [architecture](docs/architecture.md),
+[database](docs/database.md), [roles and plans](docs/tenancy.md),
+[development](docs/development.md) and [deployment](docs/deployment.md).
+
 ```
-
----
-
-## Future Enhancements
-
-- AI-powered dish recommendations based on user preferences.
-- Augmented reality (AR) preview of dishes.
-- Integration with popular payment gateways and delivery platforms.
-- Advanced analytics dashboard for restaurants.
-- Real-time chat support with restaurant staff.
-
----
+lib/src/      app code: domain, data, state, features, widgets
+supabase/     migrations and database tests
+test/         unit and widget tests
+docs/         documentation
+```
 
 ## License
 
-This project is licensed under the MIT License.
-
----
-
-Created with ❤️ and Flutter 🚀  
-For more information, visit [repo-link](https://github.com/Code-nerding/menuscanning.git)
+MIT. The bundled Barlow fonts use the SIL Open Font License, in `assets/fonts/OFL.txt`.
