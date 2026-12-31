@@ -404,17 +404,22 @@ $$;
 
 create function app_private.log_order_event() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare
+  -- Team members are diners too: placing or withdrawing their own order is
+  -- personal and must not leave their name behind.
+  v_as_diner boolean := tg_op = 'INSERT'
+    or (new.user_id = auth.uid() and old.status = 'pending' and new.status = 'cancelled');
 begin
   if tg_op = 'INSERT' or (new.status, new.payment_status) is distinct from (old.status, old.payment_status) then
     insert into public.order_events
       (order_id, restaurant_id, actor_id, actor_label, status, payment_status, payment_method)
     values (new.id, new.restaurant_id, auth.uid(), coalesce((
-        select concat_ws(' ', nullif(p.display_name, ''), '<' || u.email || '>', m.role)
+        -- Verified facts only; a display name could imitate someone else.
+        select u.email || ' (' || m.role || ')'
         from public.restaurants r
         join public.memberships m on m.organization_id = r.organization_id and m.user_id = auth.uid()
         join auth.users u on u.id = m.user_id
-        join public.profiles p on p.id = m.user_id
-        where r.id = new.restaurant_id), ''),
+        where r.id = new.restaurant_id and v_as_diner is not true), ''),
       new.status, new.payment_status, new.payment_method);
   end if;
   return null;
