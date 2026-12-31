@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:menuscan/src/core/money.dart';
 import 'package:menuscan/src/core/table_code.dart';
@@ -168,7 +169,9 @@ void main() {
       await cache.save(menu);
       final restored = cache.read('umuseke-kitchen')!;
       expect(restored.isOffline, isTrue);
-      expect(jsonEncode(restored.toJson()), jsonEncode(menu.toJson()));
+      // Tags come back in enum order, so compare against a normalized menu.
+      final normalized = Menu.fromJson(menu.toJson());
+      expect(jsonEncode(restored.toJson()), jsonEncode(normalized.toJson()));
       expect(cache.recent().single.name, 'Umuseke Kitchen');
       expect(cache.read('unknown'), isNull);
     });
@@ -203,6 +206,26 @@ void main() {
     expect(safeNext('//evil.example'), '/account');
     expect(safeNext('https://evil.example'), '/account');
     expect(safeNext(null), '/account');
+  });
+
+  testWidgets('chip labels stand out from the chip', (tester) async {
+    for (final selected in [true, false]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(),
+          home: Material(
+            child: ChoiceChip(
+              label: const Text('Open'),
+              selected: selected,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final label = tester.renderObject<RenderParagraph>(find.text('Open'));
+      expect(label.text.style!.color, selected ? Colors.white : Palette.leaf);
+    }
   });
 
   test('text stays readable on any brand colour', () {

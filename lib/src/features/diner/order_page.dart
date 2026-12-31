@@ -156,13 +156,15 @@ class OrderProgress extends StatelessWidget {
                       ? Palette.orange
                       : Palette.line,
                 ),
-                Text(
-                  l10n.orderStatus(step),
-                  style: index == current
-                      ? text.headlineSmall
-                      : text.bodyLarge!.copyWith(
-                          color: index < current ? null : Palette.muted,
-                        ),
+                Expanded(
+                  child: Text(
+                    l10n.orderStatus(step),
+                    style: index == current
+                        ? text.headlineSmall
+                        : text.bodyLarge!.copyWith(
+                            color: index < current ? null : Palette.muted,
+                          ),
+                  ),
                 ),
               ],
             ),

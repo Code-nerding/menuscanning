@@ -115,9 +115,10 @@ ThemeData buildTheme({Color brand = Palette.orange}) {
       selectedColor: Palette.leaf,
       checkmarkColor: Colors.white,
       side: const BorderSide(color: Palette.line),
-      labelStyle: WidgetStateTextStyle.resolveWith(
-        (states) => text.bodyMedium!.copyWith(
-          color: states.contains(WidgetState.selected)
+      // Chips resolve the state of the colour, not of the whole style.
+      labelStyle: text.bodyMedium!.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? Colors.white
               : Palette.leaf,
         ),

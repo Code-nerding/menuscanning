@@ -116,10 +116,7 @@ class _DishEditorPageState extends State<DishEditorPage> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) {
-      showMessage(context, 'Check the highlighted fields.');
-      return;
-    }
+    if (!validateAndReveal(_form)) return;
     String? optional(TextEditingController controller) =>
         controller.text.trim().isEmpty ? null : controller.text.trim();
     final dish = Dish(

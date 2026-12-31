@@ -128,6 +128,24 @@ void main() {
     }
   });
 
+  testWidgets('order progress fits a small phone with large text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final store = DemoStore();
+    for (final id in store.orders.keys.toList()) {
+      await pumpApp(
+        tester,
+        location: '/orders/$id',
+        store: store,
+        size: const Size(320, 640),
+      );
+      expect(tester.takeException(), isNull, reason: id);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('menu and table codes render as PDF', (tester) async {
     final store = DemoStore();
     final restaurant = store.restaurant('umuseke');

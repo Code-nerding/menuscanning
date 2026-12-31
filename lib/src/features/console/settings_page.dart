@@ -73,10 +73,7 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) {
-      showMessage(context, 'Check the highlighted fields.');
-      return;
-    }
+    if (!validateAndReveal(_form)) return;
     final workspace = context.read<Workspace>();
     final console = context.read<ConsoleRepository>();
     await attempt(context, () async {

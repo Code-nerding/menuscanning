@@ -148,6 +148,14 @@ void showMessage(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
+/// Validates [form] and scrolls to the first field that needs attention.
+bool validateAndReveal(GlobalKey<FormState> form) {
+  final invalid = form.currentState!.validateGranularly();
+  if (invalid.isEmpty) return true;
+  Scrollable.ensureVisible(invalid.first.context, alignment: 0.2);
+  return false;
+}
+
 /// Runs [action] and reports a failure to the user. Returns whether it worked.
 Future<bool> attempt(
   BuildContext context,
