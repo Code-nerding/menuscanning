@@ -91,3 +91,10 @@ select test.fails('the audit trail is append-only', 'delete from public.order_ev
 select test.login(test.id('manager'));
 select test.eq('audit names who took payment', (select actor_id from public.order_events
   where order_id = :'o3' and payment_status = 'completed'), test.id('staff'));
+select test.eq('diners are not named', (select actor_label from public.order_events
+  where order_id = :'o3' and status = 'pending' and payment_status = 'pending'), '');
+select test.login(test.id('staff'));
+select public.delete_my_account();
+select test.login(test.id('manager'));
+select test.eq('attribution survives account deletion', (select actor_label from public.order_events
+  where order_id = :'o3' and payment_status = 'completed'), '<staff@example.test> staff');

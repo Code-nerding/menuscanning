@@ -407,8 +407,15 @@ language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'INSERT' or (new.status, new.payment_status) is distinct from (old.status, old.payment_status) then
     insert into public.order_events
-      (order_id, restaurant_id, actor_id, status, payment_status, payment_method)
-    values (new.id, new.restaurant_id, auth.uid(), new.status, new.payment_status, new.payment_method);
+      (order_id, restaurant_id, actor_id, actor_label, status, payment_status, payment_method)
+    values (new.id, new.restaurant_id, auth.uid(), coalesce((
+        select concat_ws(' ', nullif(p.display_name, ''), '<' || u.email || '>', m.role)
+        from public.restaurants r
+        join public.memberships m on m.organization_id = r.organization_id and m.user_id = auth.uid()
+        join auth.users u on u.id = m.user_id
+        join public.profiles p on p.id = m.user_id
+        where r.id = new.restaurant_id), ''),
+      new.status, new.payment_status, new.payment_method);
   end if;
   return null;
 end $$;

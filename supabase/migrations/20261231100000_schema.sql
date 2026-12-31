@@ -204,6 +204,9 @@ create table public.order_events (
   order_id       uuid not null,
   restaurant_id  uuid not null,
   actor_id       uuid references auth.users (id) on delete set null,
+  -- Who that was, kept after a team member deletes their account. Empty for
+  -- diners, whose identity must not outlive their account.
+  actor_label    text not null default '',
   status         public.order_status not null,
   payment_status public.payment_status not null,
   payment_method public.payment_method not null,
