@@ -402,13 +402,28 @@ returns boolean language sql immutable set search_path = '' as $$
     else false end;
 $$;
 
+-- Credits points once an order is both served and paid for. Team members are
+-- excluded: they could otherwise serve and settle their own orders for points.
+create function app_private.award_points(p_order uuid) returns void
+language sql security definer set search_path = '' as $$
+  insert into public.loyalty_transactions (restaurant_id, user_id, order_id, points, reason)
+  select o.restaurant_id, o.user_id, o.id,
+         (o.subtotal_minor - o.discount_minor) * r.loyalty_earn_bp / 10000, 'earned'
+  from public.orders o join public.restaurants r on r.id = o.restaurant_id
+  where o.id = p_order and o.status = 'served' and o.payment_status = 'completed'
+    and o.user_id is not null
+    and (o.subtotal_minor - o.discount_minor) * r.loyalty_earn_bp / 10000 > 0
+    and not exists (select 1 from public.memberships m
+                    where m.organization_id = r.organization_id and m.user_id = o.user_id)
+  on conflict (order_id, reason) do nothing;
+$$;
+
 create function app_private.set_order_status(p_order uuid, p_status public.order_status)
 returns void language plpgsql security definer set search_path = '' as $$
 declare
   v_user uuid := app_private.require_user();
   v_order public.orders;
   v_is_staff boolean;
-  v_earned bigint;
 begin
   select * into v_order from public.orders where id = p_order for update;
   v_is_staff := coalesce(v_order.restaurant_id in (select app_private.my_restaurant_ids('staff')), false);
@@ -423,7 +438,9 @@ begin
   if not v_is_staff and not (v_order.status = 'pending' and p_status = 'cancelled') then
     perform app_private.fail('forbidden');
   end if;
-  if p_status = 'refunded' then
+  -- Anything that gives money back needs a manager, whatever it is called.
+  if p_status = 'refunded'
+     or (p_status = 'cancelled' and v_order.payment_status = 'completed') then
     perform app_private.require_restaurant(v_order.restaurant_id, 'manager');
   end if;
 
@@ -435,12 +452,7 @@ begin
   if v_order.user_id is null then return; end if;
 
   if p_status = 'served' then
-    select (v_order.subtotal_minor - v_order.discount_minor) * loyalty_earn_bp / 10000
-      into v_earned from public.restaurants where id = v_order.restaurant_id;
-    if v_earned > 0 then
-      insert into public.loyalty_transactions (restaurant_id, user_id, order_id, points, reason)
-      values (v_order.restaurant_id, v_order.user_id, p_order, v_earned, 'earned');
-    end if;
+    perform app_private.award_points(p_order);
   elsif p_status in ('cancelled', 'refunded') then
     insert into public.loyalty_transactions (restaurant_id, user_id, order_id, points, reason)
     select restaurant_id, user_id, order_id, -points,
@@ -466,6 +478,7 @@ begin
   end if;
   update public.orders set payment_status = 'completed', payment_method = p_method, updated_at = now()
   where id = p_order;
+  perform app_private.award_points(p_order);
 end $$;
 
 -- Lets floor staff mark dishes sold out without menu-editing rights.
@@ -488,7 +501,10 @@ begin
   select o.restaurant_id into v_restaurant from public.orders o
     join public.order_items i on i.order_id = o.id and i.dish_id = p_dish
     where o.id = p_order and o.user_id = v_user and o.status = 'served' limit 1;
-  if v_restaurant is null then perform app_private.fail('review_not_allowed'); end if;
+  -- A restaurant's own team may not rate its dishes.
+  if v_restaurant is null or v_restaurant in (select app_private.my_restaurant_ids('staff')) then
+    perform app_private.fail('review_not_allowed');
+  end if;
   insert into public.reviews (restaurant_id, dish_id, order_id, user_id, author_name, rating, comment)
   values (v_restaurant, p_dish, p_order, v_user,
     coalesce((select nullif(btrim(display_name), '') from public.profiles where id = v_user), 'Guest'),
@@ -621,6 +637,10 @@ create function public.send_promotion(restaurant_id uuid, title text, message te
 language sql set search_path = '' as $$ select app_private.send_promotion(restaurant_id, title, message) $$;
 create function public.restaurant_analytics(restaurant_id uuid, days int) returns jsonb
 language sql stable set search_path = '' as $$ select app_private.restaurant_analytics(restaurant_id, days) $$;
+create function public.my_points() returns table (restaurant_id uuid, points bigint)
+language sql stable set search_path = '' as $$
+  select t.restaurant_id, sum(t.points)::bigint from public.loyalty_transactions t
+  where t.user_id = (select auth.uid()) group by 1 $$;
 
 -- Postgres grants EXECUTE to PUBLIC by default; take it back everywhere, then
 -- open only the entry points (and the implementations they delegate to).

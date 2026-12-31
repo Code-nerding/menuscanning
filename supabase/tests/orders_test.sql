@@ -5,7 +5,7 @@ $$ select public.place_order(test.id('table_a'), p_items::jsonb, 'cash', p_tip, 
 create function test.item(p_options text, p_dish text default 'dish_a', p_qty int default 1) returns text language sql as
 $$ select format('[{"dish_id":"%s","quantity":%s,"option_ids":%s}]', test.id(p_dish), p_qty, p_options) $$;
 create function test.points() returns int language sql as
-$$ select coalesce(sum(points), 0)::int from public.loyalty_transactions $$;
+$$ select coalesce((select points from public.my_points() where restaurant_id = test.id('rest_a')), 0)::int $$;
 
 select test.login(test.id('diner'), true);
 select test.order(test.item('["l","egg"]', p_qty => 2), p_ref => '00000000-0000-0000-0000-000000000001', p_tip => 300) as o1 \gset
@@ -37,6 +37,9 @@ select test.login(test.id('staff'));
 select test.eq('staff sees the order', (select count(*) from public.orders)::int, 1);
 select test.fails('steps cannot be skipped', format('select public.set_order_status(%L, ''served'')', :'o1'), 'invalid_transition');
 select public.set_order_status(:'o1', s::public.order_status) from unnest(array['confirmed', 'preparing', 'ready', 'served']) s;
+select test.login(test.id('diner'), true);
+select test.eq('no points before payment', test.points(), 0);
+select test.login(test.id('staff'));
 select public.record_payment(:'o1', 'momo');
 select test.fails('cannot pay twice', format('select public.record_payment(%L, ''cash'')', :'o1'), 'payment_not_allowed');
 select test.fails('staff cannot refund', format('select public.set_order_status(%L, ''refunded'')', :'o1'), 'forbidden');
@@ -61,3 +64,23 @@ select test.eq('manager pauses orders', test.affected('update public.restaurants
 select test.login(test.id('diner'), true);
 select test.eq('refund reverses points', test.points(), 0);
 select test.fails('paused restaurant refuses orders', format('select test.order(%L)', test.item('["s"]')), 'orders_paused');
+
+-- Staff can neither refund by cancelling nor farm points on their own orders.
+select test.login(test.id('manager'));
+update public.restaurants set accepts_orders = true;
+select test.login(test.id('diner'), true);
+select test.order(test.item('["s"]')) as o3 \gset
+select test.login(test.id('staff'));
+select public.record_payment(:'o3', 'cash');
+select test.fails('staff cannot cancel a paid order', format('select public.set_order_status(%L, ''cancelled'')', :'o3'), 'forbidden');
+select test.login(test.id('diner'), true);
+select test.fails('diner cannot cancel a paid order', format('select public.set_order_status(%L, ''cancelled'')', :'o3'), 'forbidden');
+select test.login(test.id('manager'));
+select public.set_order_status(:'o3', 'cancelled');
+select test.eq('manager cancel refunds', (select payment_status::text from public.orders where id = :'o3'), 'refunded');
+select test.login(test.id('staff'));
+select test.order(test.item('["s"]')) as o4 \gset
+select public.record_payment(:'o4', 'cash');
+select public.set_order_status(:'o4', s::public.order_status) from unnest(array['confirmed', 'preparing', 'ready', 'served']) s;
+select test.eq('team earns no points at its own restaurant', test.points(), 0);
+select test.fails('team cannot review its own dishes', format('select public.submit_review(%L, %L, 5, '''')', :'o4', test.id('dish_a')), 'review_not_allowed');
