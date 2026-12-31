@@ -28,6 +28,8 @@ dependencies:
   uuid: ^4.7.0
   flutter_localizations:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   http: ^1.7.0
 
 dev_dependencies:

@@ -68,8 +68,9 @@ class RestaurantShell extends StatelessWidget {
         body: AsyncView(
           load: () async {
             await workspace.load();
-            if (workspace.find(restaurantId) == null)
+            if (workspace.find(restaurantId) == null) {
               throw AppException.notFound;
+            }
           },
           builder: (_, _, _) => const SizedBox.shrink(),
         ),
