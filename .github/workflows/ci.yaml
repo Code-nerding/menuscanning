@@ -59,6 +59,7 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
+      - run: flutter pub get --enforce-lockfile
       - run: flutter test test/${{ matrix.suite }}_test.dart
 
   build-web:
