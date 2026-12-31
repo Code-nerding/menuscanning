@@ -44,6 +44,7 @@
   "tip": "Agashimwe",
   "noTip": "Nta na kimwe",
   "usePoints": "Koresha amanota {points}",
+  "pointsWorth": "Bifite agaciro ka {amount}",
   "usePointsHint": "Bigabanya {amount} kuri ibi utumije",
   "payWith": "Ishyura abakozi ukoresheje",
   "cash": "Amafaranga",

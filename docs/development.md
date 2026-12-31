@@ -33,7 +33,8 @@ flutter test
 PGHOST=localhost PGUSER=postgres PGPASSWORD=… bash supabase/tests/run.sh
 ```
 
-CI runs all of these and builds web and Android.
+CI runs all of these and builds the web app; a separate workflow builds a release
+APK, which takes longer.
 
 If `flutter analyze` crashes on a machine with little memory or a full system
 drive, analyze one folder at a time with `dart analyze --cache=<folder> <path>`.

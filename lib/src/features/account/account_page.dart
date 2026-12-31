@@ -63,7 +63,7 @@ class AccountPage extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     title: Text(balance.restaurant.name),
                     subtitle: Text(
-                      l10n.usePointsHint(
+                      l10n.pointsWorth(
                         context.money(
                           balance.points,
                           balance.restaurant.currency,

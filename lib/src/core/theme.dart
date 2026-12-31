@@ -45,6 +45,8 @@ ThemeData buildTheme({Color brand = Palette.orange}) {
     onSurfaceVariant: Palette.muted,
     outline: Palette.muted,
     outlineVariant: Palette.line,
+    onSecondaryContainer: Palette.leaf,
+    surfaceContainerHighest: Palette.mist,
     error: Palette.danger,
   );
   final base = ThemeData(colorScheme: scheme, fontFamily: 'Barlow');

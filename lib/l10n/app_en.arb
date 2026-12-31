@@ -96,6 +96,8 @@
       }
     }
   },
+  "pointsWorth": "Worth {amount}",
+  "@pointsWorth": {"placeholders": {"amount": {"type": "String"}}},
   "usePointsHint": "Takes {amount} off this order",
   "@usePointsHint": {
     "placeholders": {

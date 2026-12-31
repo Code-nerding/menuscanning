@@ -44,6 +44,7 @@
   "tip": "Pourboire",
   "noTip": "Aucun",
   "usePoints": "Utiliser {points} points",
+  "pointsWorth": "Valeur : {amount}",
   "usePointsHint": "Déduit {amount} de cette commande",
   "payWith": "Payer au personnel par",
   "cash": "Espèces",

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show toBeginningOfSentenceCase;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
@@ -129,7 +130,7 @@ class ChipPicker<T> extends StatelessWidget {
     children: [
       for (final value in values)
         FilterChip(
-          label: Text(label(value)),
+          label: Text(toBeginningOfSentenceCase(label(value))),
           selected: selected.contains(value),
           onSelected: (on) => onChanged(
             on ? {...selected, value} : ({...selected}..remove(value)),
